@@ -15,7 +15,7 @@ const creditTransactionSchema = new Schema(
     amount: { type: Number, required: true },
     type: {
       type: String,
-      enum: ['purchase', 'subscription', 'bid_placed', 'bid_refund', 'bonus', 'admin'],
+      enum: ['purchase', 'subscription', 'bid_placed', 'bid_refund', 'bonus', 'admin', 'referral', 'profile_bonus'],
       required: true,
     },
     description: { type: String, required: true },

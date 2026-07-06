@@ -24,8 +24,18 @@ app.use((req, res, next) => {
   });
 });
 
+proxy.on('error', (err, _req, resOrSocket) => {
+  console.error('Gateway proxy error:', err.message);
+  if (resOrSocket && typeof resOrSocket.writeHead === 'function' && !resOrSocket.headersSent) {
+    resOrSocket.writeHead(502, { 'Content-Type': 'application/json' });
+    resOrSocket.end(JSON.stringify({ error: 'Proxy error', detail: err.message }));
+  } else if (resOrSocket && typeof resOrSocket.destroy === 'function') {
+    resOrSocket.destroy();
+  }
+});
+
 server.on('upgrade', (req, socket, head) => {
-  proxy.ws(req, socket, head, { target: CORE_API_URL });
+  proxy.ws(req, socket, head, { target: CORE_API_URL, changeOrigin: true });
 });
 
 server.listen(PORT, () => {

@@ -1,0 +1,4 @@
+export const SIGNUP_BONUS_BITS = 25;
+export const GITHUB_VERIFY_BONUS_BITS = 10;
+export const LINKEDIN_VERIFY_BONUS_BITS = 10;
+export const REFERRAL_BONUS_BITS = 15;

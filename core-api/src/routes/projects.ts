@@ -24,6 +24,11 @@ router.get('/', optionalAuth, async (req, res) => {
   return res.json({ projects: projects.map((p) => p.toJSON()) });
 });
 
+router.get('/mine', requireAuth, async (req: AuthRequest, res) => {
+  const projects = await Project.find({ user_id: req.userId }).sort({ created_at: -1 });
+  return res.json({ projects: projects.map((p) => p.toJSON()) });
+});
+
 router.get('/:id', async (req, res) => {
   const project = await Project.findById(req.params.id);
   if (!project) {

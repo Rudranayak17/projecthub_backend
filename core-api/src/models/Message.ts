@@ -7,7 +7,7 @@ const messageSchema = new Schema(
     text: { type: String },
     type: {
       type: String,
-      enum: ['text', 'file', 'invoice', 'image', 'images'],
+      enum: ['text', 'file', 'invoice', 'image', 'images', 'system'],
       default: 'text',
     },
     file: {
@@ -33,7 +33,11 @@ const messageSchema = new Schema(
       description: String,
       status: { type: String, enum: ['pending', 'paid'], default: 'pending' },
     },
-    status: { type: String, enum: ['sending', 'sent', 'read'], default: 'sent' },
+    status: { type: String, enum: ['sending', 'sent', 'delivered', 'read'], default: 'sent' },
+    is_deleted: { type: Boolean, default: false },
+    deleted_at: { type: Date },
+    deleted_by: { type: String },
+    deleted_reason: { type: String },
   },
   { timestamps: { createdAt: 'created_at', updatedAt: false } },
 );

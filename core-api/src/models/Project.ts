@@ -25,6 +25,7 @@ projectSchema.virtual('id').get(function () {
 projectSchema.set('toJSON', {
   virtuals: true,
   transform(_doc, ret) {
+    if (ret.user_id) ret.user_id = ret.user_id.toString();
     delete ret._id;
     delete ret.__v;
     return ret;
